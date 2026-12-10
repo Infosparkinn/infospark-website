@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infospark Innovation Pvt Ltd | Software Training Institute in Salem</title>
+  <meta name="description" content="Infospark Innovation Pvt Ltd in Swarnapuri, Salem (opp. New Bus Stand). 18 industry-oriented courses across AI, MERN Stack, Fullstack, Python, Java, C/C++, UI/UX, Graphic Design, Cyber Security, Blockchain, Tally Prime & Digital Marketing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Top Announcement Ribbon -->
+  <div class="top-ribbon">
+    <div class="container ribbon-inner">
+      <div class="ribbon-left">
+        <span class="live-dot" id="ribbonLiveDot"></span>
+        <span id="liveStatusText">Open · Closes 8:00 PM</span>
+        <span class="ribbon-sep">•</span>
+        <span>Opp. New Bus Stand, Near ENT Sudhakar Hospital, Salem</span>
+        <span class="ribbon-sep">•</span>
+        <a href="tel:+919042070300" style="color:var(--gold);font-weight:600;">📞 90420 70300 / 72006 50202</a>
+      </div>
+      <div class="ribbon-right">
+        <span class="rating-chip" title="Google Rating">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          <strong>4.3</strong> (31 reviews)
+        </span>
+        <span class="ribbon-formula">MINI PROJECT + ASSESSMENT = CERTIFICATE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="Infospark Innovation Pvt Ltd Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M13 2L4.5 13.5H11.5L10.5 22L19.5 10.5H12.5L13 2Z" fill="url(#sparkGrad)" />
+            <defs>
+              <linearGradient id="sparkGrad" x1="4" y1="2" x2="20" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F5B700"/>
+                <stop offset="1" stop-color="#22D3EE"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>Infospark</strong>
+          <small>Innovation Pvt Ltd</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#courses">Courses <span class="nav-count">18</span></a>
+        <a href="#path-finder">Career Finder</a>
+        <a href="#labs">Interactive Labs</a>
+        <a href="#gallery">Gallery <span class="nav-count">14</span></a>
+        <a href="#location">Salem Campus</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn search-trigger" id="openCmdSearch" type="button" title="Quick Search Courses (Ctrl+K)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="hide-sm">Search</span>
+          <kbd class="hide-md">Ctrl K</kbd>
+        </button>
+        <button class="icon-btn" id="themeToggle" type="button" title="Toggle Dark / Light Theme" aria-label="Toggle Dark or Light Theme">
+          <svg class="sun-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="moon-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a href="#enquiry" class="btn btn-primary btn-sm">Book Free Demo</a>
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" type="button" aria-label="Open Navigation Menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Drawer -->
+    <div class="mobile-nav" id="mobileNav">
+      <a href="#courses">Courses (18)</a>
+      <a href="#path-finder">Career Finder</a>
+      <a href="#labs">Interactive Labs</a>
+      <a href="#compare">Compare Courses</a>
+      <a href="#gallery">Campus &amp; Workshops Gallery</a>
+      <a href="#certificate-preview">Certificate Preview</a>
+      <a href="#location">Salem Campus &amp; Map</a>
+      <a href="#enquiry" class="btn btn-primary">Book Free Demo Class</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div class="hero-bg-grid" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-1" aria-hidden="true"></div>
+      <div class="hero-glow hero-glow-2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="hero-badges">
+            <span class="pill pill-gold">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              4.3 Google Rated · 31 Reviews
+            </span>
+            <span class="pill pill-cyan">Software Training Institute · Salem</span>
+          </div>
+
+          <h1 class="hero-title">
+            Build Real Tech Careers in
+            <span class="typing-wrap">
+              <span class="gradient-text" id="heroTyping">MERN Stack &amp; AI</span>
+              <span class="cursor-bar" aria-hidden="true">|</span>
+            </span>
+          </h1>
+
+          <p class="hero-subtitle">
+            <strong>Infospark Innovation Pvt Ltd</strong> delivers <strong>100% practical, corporate-style training</strong> across <strong>18 specialized programs</strong> — from Python, Java, C/C++, Fullstack &amp; AI to UI/UX, Graphic Design, Cyber Security, Blockchain, Tally Prime &amp; Digital Marketing.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#courses" class="btn btn-primary btn-lg">
+              Explore 18 Courses
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+            <a href="#path-finder" class="btn btn-glass btn-lg">
+              Find Your Career Path
+            </a>
+            <a href="#labs" class="btn btn-outline btn-lg">
+              Try Live Labs
+            </a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong data-count="18">18</strong>
+              <span>Specialized Courses</span>
+            </div>
+            <div class="metric-item">
+              <strong>100%</strong>
+              <span>Practical Training</span>
+            </div>
+            <div class="metric-item">
+              <strong>25+</strong>
+              <span>Tally Company Sums</span>
+            </div>
+            <div class="metric-item">
+              <strong>8 PM</strong>
+              <span>Evening Batches Open</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Hero Studio Widget -->
+        <div class="hero-studio" id="heroStudio">
+          <div class="studio-header">
+            <div class="window-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <div class="studio-tabs" role="tablist" aria-label="Institute Studio Preview">
+              <button class="studio-tab active" data-studio="code" type="button">Code</button>
+              <button class="studio-tab" data-studio="ai" type="button">AI / ML</button>
+              <button class="studio-tab" data-studio="design" type="button">UI / UX</button>
+              <button class="studio-tab" data-studio="tally" type="button">Tally + GST</button>
+            </div>
+            <span class="studio-status">Live Lab</span>
+          </div>
+
+          <div class="studio-body" id="studioBody">
+            <!-- Dynamically populated by app.js -->
+          </div>
+
+          <div class="studio-footer">
+            <div class="formula-pill">
+              <span class="formula-dot"></span>
+              <code>MINI PROJECT + ASSESSMENT = CERTIFICATE</code>
+            </div>
+            <a href="#location" class="studio-loc-link">Swarnapuri, Salem →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHY CHOOSE INFOSPARK (From Master Python Brochure) -->
+    <section class="section why-section" id="why-us">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">The Infospark Advantage</span>
+            <h2>Why Students &amp; Freshers Choose Infospark</h2>
+          </div>
+          <p class="section-sub">Every program is structured around real project execution, regular assessments, and job-ready mentorship in Salem.</p>
+        </div>
+
+        <div class="why-grid" id="whyGrid"></div>
+
+        <!-- Signature Formula Banner -->
+        <div class="formula-banner">
+          <div class="formula-banner-copy">
+            <span class="pill pill-gold">Verified Certification Workflow</span>
+            <h3>Mini Project <span class="op">+</span> Assessment <span class="op">=</span> Industry-Recognized Certificate</h3>
+            <p>No passive theory-only slides. Every learner builds a real mini project, clears practical assessments &amp; mock interviews, and earns a verified Infospark credential.</p>
+          </div>
+          <div class="formula-banner-actions">
+            <a href="#certificate-preview" class="btn btn-primary">Preview Your Certificate</a>
+            <a href="#enquiry" class="btn btn-glass">Talk to a Trainer</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL 18 COURSES CENTERPIECE -->
+    <section class="section courses-section" id="courses">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Official Center Curriculum · 18 Courses</span>
+            <h2>Explore All Courses at Infospark</h2>
+          </div>
+          <p class="section-sub">Click any course to inspect every module, check off skills you know, or view the official printed brochure page.</p>
+        </div>
+
+        <!-- Course Controls Toolbar -->
+        <div class="courses-toolbar">
+          <div class="category-pills" id="categoryPills" role="tablist" aria-label="Course Categories"></div>
+
+          <div class="toolbar-right">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="courseSearchInput" placeholder="Search React, GST, OpenCV, Figma, Docker..." aria-label="Search courses and topics" />
+            </div>
+            <select id="levelFilter" class="select-control" aria-label="Filter by course level">
+              <option value="all">All Levels</option>
+              <option value="Diploma">Diploma</option>
+              <option value="Advance">Advance</option>
+              <option value="Master">Master</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="results-meta">
+          <span id="courseCountLabel">Showing 18 of 18 courses</span>
+          <button type="button" class="text-link hidden" id="resetCourseFilters">Reset filters</button>
+        </div>
+
+        <!-- Courses Grid -->
+        <div class="courses-grid" id="coursesGrid"></div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE CAREER PATH RECOMMENDER -->
+    <section class="section path-section" id="path-finder">
+      <div class="container">
+        <div class="path-card">
+          <div class="path-left">
+            <span class="eyebrow">Smart Career Path Finder</span>
+            <h2>Not Sure Which Course Fits You Best?</h2>
+            <p>Answer 3 quick questions and get a personalized multi-course Infospark roadmap tailored to your career goal and background.</p>
+
+            <div class="quiz-steps" id="quizContainer">
+              <div class="quiz-group">
+                <label class="quiz-label">1. What is your primary career goal?</label>
+                <div class="quiz-options" data-quiz="goal">
+                  <button type="button" class="quiz-opt active" data-val="software">Software / Fullstack Developer</button>
+                  <button type="button" class="quiz-opt" data-val="ai">AI, Data Science &amp; ML</button>
+                  <button type="button" class="quiz-opt" data-val="design">UI/UX &amp; Creative Design</button>
+                  <button type="button" class="quiz-opt" data-val="business">Accounting, Office &amp; Marketing</button>
+                  <button type="button" class="quiz-opt" data-val="security">Cyber Security &amp; Web3</button>
+                </div>
+              </div>
+
+              <div class="quiz-group">
+                <label class="quiz-label">2. Your current skill level?</label>
+                <div class="quiz-options" data-quiz="level">
+                  <button type="button" class="quiz-opt active" data-val="beginner">Complete Beginner</button>
+                  <button type="button" class="quiz-opt" data-val="intermediate">Know Basics / College Student</button>
+                  <button type="button" class="quiz-opt" data-val="job">Job-Ready Intensive Track</button>
+                </div>
+              </div>
+
+              <div class="quiz-group">
+                <label class="quiz-label">3. Preferred batch window (Open till 8 PM)?</label>
+                <div class="quiz-options" data-quiz="batch">
+                  <button type="button" class="quiz-opt active" data-val="morning">Morning (9 AM – 12 PM)</button>
+                  <button type="button" class="quiz-opt" data-val="afternoon">Afternoon (12 PM – 4 PM)</button>
+                  <button type="button" class="quiz-opt" data-val="evening">Evening (4 PM – 8 PM)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="path-right" id="quizResultBox">
+            <!-- Populated dynamically by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TECH SANDBOX LABS -->
+    <section class="section labs-section" id="labs">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">100% Practical Training Preview</span>
+            <h2>Try Our Interactive Tech Labs</h2>
+          </div>
+          <p class="section-sub">Test real concepts taught inside Infospark classrooms — run code, calculate GST &amp; Excel lookups, customize UI tokens, or inspect SHA-256 cryptography.</p>
+        </div>
+
+        <div class="labs-shell">
+          <div class="labs-nav" role="tablist" aria-label="Interactive Skill Labs">
+            <button type="button" class="lab-tab active" data-lab="code">
+              <span class="lab-tag">Code</span>
+              <strong>JS / Python Logic Runner</strong>
+              <small>Programming &amp; MERN Track</small>
+            </button>
+            <button type="button" class="lab-tab" data-lab="tally">
+              <span class="lab-tag">Finance</span>
+              <strong>Tally GST &amp; Excel Lookup</strong>
+              <small>Tally Prime &amp; MDCA Track</small>
+            </button>
+            <button type="button" class="lab-tab" data-lab="uiux">
+              <span class="lab-tag">Design</span>
+              <strong>UI/UX Design Token Lab</strong>
+              <small>Advance &amp; Master UI/UX</small>
+            </button>
+            <button type="button" class="lab-tab" data-lab="cyber">
+              <span class="lab-tag">Security</span>
+              <strong>SHA-256 &amp; Entropy Lab</strong>
+              <small>Cyber Security &amp; Blockchain</small>
+            </button>
+          </div>
+
+          <div class="labs-panel" id="labsPanel">
+            <!-- Dynamically rendered & interactive -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SIDE-BY-SIDE COURSE COMPARATOR -->
+    <section class="section compare-section" id="compare">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Side-by-Side Decision Matrix</span>
+            <h2>Compare Any Two or Three Courses</h2>
+          </div>
+          <p class="section-sub">Compare Advance vs Master tracks or Fullstack vs MERN Stack to pick the exact syllabus for your career.</p>
+        </div>
+
+        <div class="compare-selectors">
+          <div class="compare-select-wrap">
+            <label for="compareSelectA">Course A</label>
+            <select id="compareSelectA" class="select-control"></select>
+          </div>
+          <div class="compare-select-wrap">
+            <label for="compareSelectB">Course B</label>
+            <select id="compareSelectB" class="select-control"></select>
+          </div>
+          <div class="compare-select-wrap">
+            <label for="compareSelectC">Course C (Optional)</label>
+            <select id="compareSelectC" class="select-control"></select>
+          </div>
+        </div>
+
+        <div class="compare-table-wrap" id="compareTableWrap"></div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATE PREVIEW + REVIEWS -->
+    <section class="section cert-reviews-section" id="certificate-preview">
+      <div class="container cert-reviews-grid">
+        <!-- Interactive Certificate Generator -->
+        <div class="cert-studio">
+          <span class="eyebrow">Interactive Credential Preview</span>
+          <h2>Preview Your Infospark Certificate</h2>
+          <p>Type your name and choose a course to preview the credential awarded after completing your Mini Project &amp; Assessment.</p>
+
+          <div class="cert-controls">
+            <input type="text" id="certNameInput" class="input-control" placeholder="Enter your full name (e.g., Priya Dharshini)" value="Arjun Kumar" maxlength="40" />
+            <select id="certCourseSelect" class="select-control"></select>
+          </div>
+
+          <div class="certificate-canvas" id="certificateCanvas">
+            <div class="cert-border">
+              <div class="cert-top">
+                <div class="cert-brand">
+                  <span class="cert-spark">⚡</span>
+                  <div>
+                    <strong>INFOSPARK INNOVATION PVT LTD</strong>
+                    <small>Software Training Institute · Swarnapuri, Salem</small>
+                  </div>
+                </div>
+                <span class="cert-seal">VERIFIED</span>
+              </div>
+              <div class="cert-body">
+                <span class="cert-label">CERTIFICATE OF COMPLETION</span>
+                <p class="cert-presents">This is proudly presented to</p>
+                <h3 class="cert-student-name" id="certStudentDisplay">Arjun Kumar</h3>
+                <p class="cert-desc">for successfully completing practical training, mini project, and final assessment in</p>
+                <div class="cert-course-pill" id="certCourseDisplay">MERN Stack Web Development</div>
+              </div>
+              <div class="cert-bottom">
+                <div>
+                  <span class="cert-meta-label">Formula</span>
+                  <strong>Mini Project + Assessment</strong>
+                </div>
+                <div>
+                  <span class="cert-meta-label">Location</span>
+                  <strong>Salem, Tamil Nadu</strong>
+                </div>
+                <div>
+                  <span class="cert-meta-label">Credential ID</span>
+                  <strong id="certIdDisplay">ISP-2026-8412</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Verified Rating & Reviews -->
+        <div class="reviews-panel">
+          <div class="reviews-summary-card">
+            <div>
+              <span class="eyebrow">Google Verified Presence</span>
+              <h3>4.3 ★ Rating Across 31 Reviews</h3>
+              <p>Trusted by Salem students, job seekers, and commerce/engineering graduates.</p>
+            </div>
+            <div class="rating-big">
+              <strong>4.3</strong>
+              <div class="stars-row" aria-label="4.3 out of 5 stars">★★★★☆</div>
+              <span>31 Google Reviews</span>
+            </div>
+          </div>
+
+          <div class="reviews-list" id="reviewsList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAMPUS, COLLEGE WORKSHOPS & CENTER GALLERY -->
+    <section class="section gallery-section" id="gallery">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Real Training Impact · 14 Highlights</span>
+            <h2>Center Overview, College Workshops &amp; Lab Sessions</h2>
+          </div>
+          <p class="section-sub">Explore Infospark Innovation Pvt Ltd’s official center overview, college workshops (AVS, Vysya, Kavery, Vivekanandha, Sri Kailash, Sri Ganesh, Sakthikailash), MoUs, and practical lab sessions.</p>
+        </div>
+
+        <div class="gallery-toolbar">
+          <div class="category-pills" id="galleryFilterPills" role="tablist" aria-label="Gallery Categories">
+            <button type="button" class="cat-pill active" data-gcat="all">All Photos (14)</button>
+            <button type="button" class="cat-pill" data-gcat="brand">Center &amp; Brand Overview</button>
+            <button type="button" class="cat-pill" data-gcat="workshops">College Workshops</button>
+            <button type="button" class="cat-pill" data-gcat="labs">Hands-On Labs &amp; MoUs</button>
+          </div>
+          <span class="results-meta" style="margin:0;" id="galleryCountLabel">Showing 14 of 14 photos · Click any photo to expand</span>
+        </div>
+
+        <div class="gallery-grid" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- LOCATION, INTERACTIVE MAP & DEMO BOOKING -->
+    <section class="section location-section" id="location">
+      <div class="container location-grid">
+        <!-- Salem Campus Card & Interactive Landmark Map -->
+        <div class="campus-card">
+          <span class="eyebrow">Visit Our Salem Training Center</span>
+          <h2>Infospark Innovation Pvt Ltd</h2>
+          <p class="campus-address">
+            <strong>Address:</strong> Arthanari St, near Kalaingar Maaligai &amp; ENT Sudhakar Hospital, opp. New Bus Stand, Arthanari Nagar, Swarnapuri, Salem, Tamil Nadu 636004, India
+          </p>
+
+          <div class="campus-meta-row">
+            <div class="campus-meta-box">
+              <span class="meta-k">Hours</span>
+              <strong id="campusHoursBadge">Open · Closes 8:00 PM</strong>
+              <small>Morning, Afternoon &amp; Evening Batches</small>
+            </div>
+            <div class="campus-meta-box">
+              <span class="meta-k">Call / WhatsApp</span>
+              <strong><a href="tel:+919042070300">90420 70300</a> / <a href="tel:+917200650202">72006 50202</a></strong>
+              <small>Opp. New Bus Stand · Near ENT Sudhakar Hospital</small>
+            </div>
+          </div>
+
+          <!-- Stylized Interactive Neighborhood Map -->
+          <div class="landmark-map" aria-label="Interactive Campus Map around Arthanari St, Swarnapuri, Salem">
+            <div class="map-header">
+              <span>Swarnapuri, Salem 636004</span>
+              <span class="map-zoom-hint">Click pins for directions</span>
+            </div>
+            <svg viewBox="0 0 540 250" class="map-svg" role="img" aria-label="Map showing Infospark Innovation Pvt Ltd on Arthanari St near Kalaingar Maaligai and New Bus Stand">
+              <rect width="540" height="250" fill="#0D1628"/>
+              <!-- Roads -->
+              <path d="M0 185 L540 165" stroke="#1E293B" stroke-width="18"/>
+              <path d="M0 185 L540 165" stroke="#334155" stroke-width="2" stroke-dasharray="8 6"/>
+              <path d="M120 0 L175 250" stroke="#1E293B" stroke-width="14"/>
+              <path d="M295 0 L280 250" stroke="#1E293B" stroke-width="16"/>
+              <path d="M415 20 L395 250" stroke="#1E293B" stroke-width="12"/>
+              <path d="M150 90 L420 82" stroke="#1E293B" stroke-width="12"/>
+
+              <!-- Road Labels -->
+              <text x="200" y="76" fill="#94A3B8" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Rajaji St</text>
+              <text x="108" y="140" fill="#94A3B8" font-size="11" transform="rotate(-77 108 140)" font-family="Plus Jakarta Sans, sans-serif">Bharathi St</text>
+              <text x="292" y="135" fill="#CBD5E1" font-size="11" font-weight="600" transform="rotate(3 292 135)" font-family="Plus Jakarta Sans, sans-serif">Arthanari St</text>
+              <text x="180" y="210" fill="#22D3EE" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">Opp. Salem New Bus Stand</text>
+
+              <!-- Nearby Landmarks -->
+              <g class="map-pin" data-landmark="Kalaingar Maaligai (2 min walk)">
+                <rect x="330" y="34" width="132" height="26" rx="6" fill="#172554" stroke="#38BDF8" stroke-opacity="0.5"/>
+                <text x="396" y="51" text-anchor="middle" fill="#BAE6FD" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Kalaingar Maaligai</text>
+              </g>
+
+              <g class="map-pin" data-landmark="New Bus Stand, Swarnapuri (Opposite)">
+                <rect x="28" y="198" width="142" height="28" rx="6" fill="#132A2E" stroke="#22D3EE" stroke-opacity="0.5"/>
+                <text x="99" y="216" text-anchor="middle" fill="#67E8F9" font-size="11" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">Salem New Bus Stand</text>
+              </g>
+
+              <!-- Infospark Main Pin -->
+              <g class="map-main-pin" data-landmark="Infospark Innovation Pvt Ltd · Arthanari St, Swarnapuri">
+                <circle cx="286" cy="94" r="28" fill="#F5B700" fill-opacity="0.16">
+                  <animate attributeName="r" values="20;32;20" dur="2.6s" repeatCount="indefinite"/>
+                </circle>
+                <path d="M286 58C273.85 58 264 67.85 264 80C264 96.5 286 118 286 118C286 118 308 96.5 308 80C308 67.85 298.15 58 286 58Z" fill="#F5B700"/>
+                <circle cx="286" cy="80" r="8" fill="#070B14"/>
+                <rect x="200" y="18" width="172" height="30" rx="8" fill="#0F172A" stroke="#F5B700" stroke-width="1.5"/>
+                <text x="286" y="37" text-anchor="middle" fill="#F8FAFC" font-size="12" font-weight="700" font-family="Plus Jakarta Sans, sans-serif">⚡ Infospark Innovation</text>
+              </g>
+            </svg>
+            <div class="map-toast" id="mapLandmarkInfo">Pin: Infospark Innovation Pvt Ltd · Arthanari St, Swarnapuri</div>
+          </div>
+
+          <div class="campus-actions">
+            <a href="https://www.google.com/maps/search/?api=1&query=Infospark+Innovation+Pvt+Ltd+Arthanari+St+Swarnapuri+Salem+636004" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              Get Google Maps Directions
+            </a>
+            <button type="button" class="btn btn-outline" id="copyAddressBtn">
+              Copy Full Address
+            </button>
+          </div>
+        </div>
+
+        <!-- Smart Demo & Admission Enquiry Form -->
+        <div class="enquiry-card" id="enquiry">
+          <span class="eyebrow">Free Career Counseling &amp; Demo</span>
+          <h2>Book a Free Demo Class</h2>
+          <p>Reserve a 1-on-1 syllabus walkthrough and practical lab demo at our Swarnapuri, Salem center.</p>
+
+          <form id="demoForm" novalidate>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="leadName">Full Name *</label>
+                <input type="text" id="leadName" class="input-control" placeholder="Your full name" required />
+              </div>
+              <div class="form-field">
+                <label for="leadPhone">Mobile / WhatsApp Number *</label>
+                <input type="tel" id="leadPhone" class="input-control" placeholder="+91 98XXX XXXXX" required />
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-field">
+                <label for="leadCourse">Course Interested In *</label>
+                <select id="leadCourse" class="select-control" required></select>
+              </div>
+              <div class="form-field">
+                <label for="leadBatch">Preferred Batch Timing</label>
+                <select id="leadBatch" class="select-control">
+                  <option value="Morning (9:00 AM - 12:00 PM)">Morning (9:00 AM – 12:00 PM)</option>
+                  <option value="Afternoon (12:00 PM - 4:00 PM)">Afternoon (12:00 PM – 4:00 PM)</option>
+                  <option value="Evening (4:00 PM - 8:00 PM)">Evening (4:00 PM – 8:00 PM)</option>
+                  <option value="Weekend Fast-Track">Weekend Fast-Track</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="leadBackground">Current Background</label>
+              <select id="leadBackground" class="select-control">
+                <option value="College Student (B.E / B.Tech / B.Sc / BCA / MCA)">College Student (B.E / B.Tech / B.Sc / BCA / MCA)</option>
+                <option value="Commerce / Arts Graduate">Commerce / Arts Graduate</option>
+                <option value="Fresh Graduate Seeking Placement">Fresh Graduate Seeking Placement</option>
+                <option value="Working Professional Upskilling">Working Professional Upskilling</option>
+                <option value="School / Diploma Student">School / Diploma Student</option>
+              </select>
+            </div>
+
+            <div class="form-field">
+              <label for="leadNotes">Questions or Goals (Optional)</label>
+              <textarea id="leadNotes" class="input-control" rows="2" placeholder="e.g., Looking for internship + placement support or fee details"></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg btn-full">
+              Confirm Free Demo Slot
+            </button>
+          </form>
+
+          <div class="demo-confirmation hidden" id="demoConfirmation"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">⚡</span>
+          <span class="brand-text">
+            <strong>Infospark Innovation Pvt Ltd</strong>
+            <small>Software Training Institute · Salem</small>
+          </span>
+        </div>
+        <p>Arthanari St, near Kalaingar Maaligai &amp; ENT Sudhakar Hospital, opp. New Bus Stand, Arthanari Nagar, Swarnapuri, Salem, Tamil Nadu 636004, India</p>
+        <p class="footer-hours">📞 90420 70300 / 72006 50202 · www.infospark.co.in</p>
+        <p class="footer-hours">Open · Closes 8:00 PM · 4.3 ★ (31 Google Reviews)</p>
+      </div>
+
+      <div>
+        <h4>Popular Tracks</h4>
+        <ul class="footer-links">
+          <li><a href="#courses" data-quick-course="mern-stack">MERN Stack Web Dev</a></li>
+          <li><a href="#courses" data-quick-course="master-ai">Master AI Course</a></li>
+          <li><a href="#courses" data-quick-course="master-python">Master Python</a></li>
+          <li><a href="#courses" data-quick-course="tally-prime">Diploma in Tally Prime</a></li>
+          <li><a href="#courses" data-quick-course="digital-marketing">Digital Marketing (14 Modules)</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Interactive Tools</h4>
+        <ul class="footer-links">
+          <li><a href="#path-finder">Career Path Finder</a></li>
+          <li><a href="#labs">Live Coding &amp; Skill Labs</a></li>
+          <li><a href="#compare">Course Comparator</a></li>
+          <li><a href="#certificate-preview">Certificate Previewer</a></li>
+          <li><a href="#enquiry">Book Free Demo Class</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Infospark Innovation Pvt Ltd · Swarnapuri, Salem</span>
+      <span>MINI PROJECT + ASSESSMENT = CERTIFICATE</span>
+    </div>
+  </footer>
+
+  <!-- FLOATING COMPARE TRAY -->
+  <div class="compare-tray hidden" id="compareTray" aria-live="polite">
+    <div class="tray-left">
+      <strong id="trayCountText">0 courses selected</strong>
+      <div class="tray-chips" id="trayChips"></div>
+    </div>
+    <div class="tray-actions">
+      <button type="button" class="btn btn-outline btn-sm" id="clearCompareBtn">Clear</button>
+      <button type="button" class="btn btn-primary btn-sm" id="goToCompareBtn">Compare Now</button>
+    </div>
+  </div>
+
+  <!-- COURSE DETAIL & BROCHURE MODAL -->
+  <div class="modal-backdrop hidden" id="courseModal" role="dialog" aria-modal="true" aria-labelledby="modalCourseTitle">
+    <div class="modal-panel">
+      <button type="button" class="modal-close" id="closeCourseModal" aria-label="Close modal">✕</button>
+      <div id="courseModalContent"></div>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX VIEWER MODAL -->
+  <div class="modal-backdrop hidden" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Gallery Image Viewer">
+    <div class="lightbox-panel">
+      <div class="lightbox-top">
+        <div>
+          <strong id="lightboxTitle">Photo</strong>
+          <small id="lightboxCaption" style="display:block;color:var(--text-muted);"></small>
+        </div>
+        <div class="lightbox-controls">
+          <button type="button" class="btn btn-outline btn-sm" id="lightboxPrev" aria-label="Previous image">← Prev</button>
+          <button type="button" class="btn btn-outline btn-sm" id="lightboxNext" aria-label="Next image">Next →</button>
+          <button type="button" class="modal-close-inline" id="closeLightbox">ESC</button>
+        </div>
+      </div>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <!-- COMMAND PALETTE SEARCH MODAL -->
+  <div class="modal-backdrop hidden" id="cmdModal" role="dialog" aria-modal="true" aria-label="Quick Course Search">
+    <div class="cmd-panel">
+      <div class="cmd-head">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="cmdInput" placeholder="Jump to any course, tool, or module (e.g. Tally, OpenCV, Figma, Docker)..." />
+        <button type="button" class="modal-close-inline" id="closeCmdModal">ESC</button>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+    </div>
+  </div>
+
+  <!-- GLOBAL TOAST -->
+  <div class="toast hidden" id="globalToast" role="status" aria-live="polite"></div>
+
+  <script src="courses-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
