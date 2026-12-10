@@ -673,7 +673,7 @@ window.INFOSPARK_DATA = {
       caption: "Near ENT Sudhakar Hospital, New Bus Stand, Salem · 90420 70300 / 72006 50202 · www.infospark.co.in"
     },
     {
-      src: "3.jpg.jpeg",
+      src: "gallery/3.jpg.jpeg",
       title: "15+ Years Training, Internships & Partner Colleges",
       category: "brand",
       caption: "Internships, In-Plant Training, Real-Time Projects & Workshops across Salem & Tamil Nadu colleges."
@@ -685,61 +685,61 @@ window.INFOSPARK_DATA = {
       caption: "B.Com Department AI Tools Workshop & Tally ERP Workshop Class with student certificates."
     },
     {
-      src: "4.jpg.jpeg",
+      src: "gallery/4.jpg.jpeg",
       title: "Sri Ganesh College — Fullstack Python & Digital Marketing",
       category: "workshops",
       caption: "Department of CS & Computer Application seminar & live interactive career session."
     },
     {
-      src: "5.jpg.jpeg",
+      src: "gallery/5.jpg.jpeg",
       title: "Vysya College Salem — Fullstack & Digital Marketing",
       category: "workshops",
       caption: "Hands-on technical seminar for Computer Science & Computer Application students."
     },
     {
-      src: "6.jpg.jpeg",
+      src: "gallery/6.jpg.jpeg",
       title: "Sakthikailash Women's College — Design & Lab Training",
       category: "labs",
       caption: "Adobe Photoshop & Multimedia practical computer lab training with mentors."
     },
     {
-      src: "7.jpg.jpeg",
+      src: "gallery/7.jpg.jpeg",
       title: "Kavery Arts & Science College — Fullstack & AI Tools",
       category: "workshops",
       caption: "Interactive Fullstack & AI Tools training program with faculty and students."
     },
     {
-      src: "8.jpg.jpeg",
+      src: "gallery/8.jpg.jpeg",
       title: "AVS College of Arts & Science — 5-Day Value Added Class",
       category: "workshops",
       caption: "5-Day Fullstack & AI Tools Value Added Program with certification."
     },
     {
-      src: "9.jpg.jpeg",
+      src: "gallery/9.jpg.jpeg",
       title: "Campus Computer Labs & Felicitation Highlights",
       category: "labs",
       caption: "Practical computer lab sessions and institutional collaborations."
     },
     {
-      src: "10.jpg.jpeg",
+      src: "gallery/10.jpg.jpeg",
       title: "Vivekanandha College — AI Tools Workshop Recognition",
       category: "workshops",
       caption: "Honoring trainers during the B.Com Department AI Tools Workshop."
     },
     {
-      src: "12.jpg.jpeg",
+      src: "gallery/12.jpg.jpeg",
       title: "Shri Sakthikailassh — Tally ERP Certificate Distribution",
       category: "labs",
       caption: "Hands-on Tally ERP lab training and completion certificate distribution."
     },
     {
-      src: "14.jpg.jpeg",
+      src: "gallery/14.jpg.jpeg",
       title: "Kavery Engineering & AVS Omalur — Guest Tech Sessions",
       category: "workshops",
       caption: "Research methodologies in Data Analytics using AI & industry orientation."
     },
     {
-      src: "15.jpg.jpeg",
+      src: "gallery/15.jpg.jpeg",
       title: "Sri Kailash Women's College — MoU & Lab Session",
       category: "labs",
       caption: "Official academic partnership handover and guided practical lab training."
