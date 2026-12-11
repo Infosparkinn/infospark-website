@@ -478,10 +478,33 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Real Training Impact · 14 Highlights</span>
+            <span class="eyebrow">Institutional Footprint · 15+ Years &amp; 9+ Colleges</span>
             <h2>Center Overview, College Workshops &amp; Lab Sessions</h2>
           </div>
-          <p class="section-sub">Explore Infospark Innovation Pvt Ltd’s official center overview, college workshops (AVS, Vysya, Kavery, Vivekanandha, Sri Kailash, Sri Ganesh, Sakthikailash), MoUs, and practical lab sessions.</p>
+          <div class="view-mode-switch" role="group" aria-label="Gallery Display Mode">
+            <button type="button" class="view-mode-btn active" id="galleryStageViewBtn" data-gview="stage">🎬 Spotlight Stage</button>
+            <button type="button" class="view-mode-btn" id="galleryMosaicViewBtn" data-gview="mosaic">🧩 Bento Mosaic</button>
+          </div>
+        </div>
+
+        <!-- Institutional Reach Bar & Partner Quick-Jump -->
+        <div class="impact-banner-strip">
+          <div class="impact-kpis">
+            <div class="impact-kpi"><strong>15+ Yrs</strong><span>IT &amp; Project Experience</span></div>
+            <div class="impact-kpi"><strong>9+ Colleges</strong><span>MoUs &amp; Workshops</span></div>
+            <div class="impact-kpi"><strong>ISO / MSME</strong><span>Affiliated &amp; Registered</span></div>
+          </div>
+          <div class="partner-chips" id="partnerChips" aria-label="Filter by Partner College">
+            <span class="partner-prefix">Colleges:</span>
+            <button type="button" class="partner-chip active" data-partner="all">All</button>
+            <button type="button" class="partner-chip" data-partner="Vivekanandha">Vivekanandha</button>
+            <button type="button" class="partner-chip" data-partner="AVS">AVS College</button>
+            <button type="button" class="partner-chip" data-partner="Vysya">Vysya College</button>
+            <button type="button" class="partner-chip" data-partner="Kavery">Kavery</button>
+            <button type="button" class="partner-chip" data-partner="Kailash">Sri Kailash</button>
+            <button type="button" class="partner-chip" data-partner="Sakthikailash">Sakthikailash</button>
+            <button type="button" class="partner-chip" data-partner="Ganesh">Sri Ganesh</button>
+          </div>
         </div>
 
         <div class="gallery-toolbar">
@@ -491,10 +514,43 @@
             <button type="button" class="cat-pill" data-gcat="workshops">College Workshops</button>
             <button type="button" class="cat-pill" data-gcat="labs">Hands-On Labs &amp; MoUs</button>
           </div>
-          <span class="results-meta" style="margin:0;" id="galleryCountLabel">Showing 14 of 14 photos · Click any photo to expand</span>
+
+          <div class="gallery-toolbar-right">
+            <span class="results-meta" style="margin:0;" id="galleryCountLabel">Showing 14 of 14 highlights</span>
+            <button type="button" class="btn btn-outline btn-sm" id="galleryAutoplayBtn" aria-pressed="true">⏸ Pause Slideshow</button>
+          </div>
         </div>
 
-        <div class="gallery-grid" id="galleryGrid"></div>
+        <!-- INTERACTIVE SPOTLIGHT STAGE + PLAYLIST DECK -->
+        <div class="gallery-stage-shell" id="galleryStageShell">
+          <div class="gallery-stage-main" id="galleryStageMain">
+            <div class="stage-media-wrap">
+              <img id="stageActiveImg" src="" alt="" />
+              <div class="stage-scrim" aria-hidden="true"></div>
+              <div class="stage-top-bar">
+                <span class="stage-badge" id="stageBadge">Center Overview</span>
+                <div class="stage-top-actions">
+                  <span class="stage-counter" id="stageCounter">01 / 14</span>
+                  <button type="button" class="stage-icon-btn" id="stageExpandBtn" title="Open Fullscreen Lightbox">⤢ Expand</button>
+                </div>
+              </div>
+              <button type="button" class="stage-nav stage-prev" id="stagePrevBtn" aria-label="Previous highlight">‹</button>
+              <button type="button" class="stage-nav stage-next" id="stageNextBtn" aria-label="Next highlight">›</button>
+              <div class="stage-caption-overlay">
+                <h3 id="stageTitle"></h3>
+                <p id="stageCaption"></p>
+              </div>
+              <div class="stage-progress-track" aria-hidden="true">
+                <div class="stage-progress-bar" id="stageProgressBar"></div>
+              </div>
+            </div>
+          </div>
+
+          <aside class="gallery-deck-list" id="galleryDeckList" aria-label="Highlight Playlist"></aside>
+        </div>
+
+        <!-- BENTO EDITORIAL MOSAIC VIEW -->
+        <div class="gallery-bento hidden" id="galleryGrid"></div>
       </div>
     </section>
 

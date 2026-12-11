@@ -1320,12 +1320,18 @@ console.log("Combined Modules:", totalModules);`
     });
   }
 
-  // 12. Campus, Workshops & Brand Gallery + Lightbox
+  // 12. Campus, Workshops & Brand Showcase (Spotlight Stage + Playlist Deck + Bento Mosaic)
   function initGallery() {
     const items = DATA.gallery || [];
     if (!items.length) return;
     let activeCat = "all";
-    let lightboxItems = items;
+    let activePartner = "all";
+    let viewMode = "stage";
+    let stageIdx = 0;
+    let autoplay = true;
+    let hovered = false;
+    let progress = 0;
+    let filteredItems = items;
     let lightboxIdx = 0;
 
     const badgeLabel = {
@@ -1334,23 +1340,111 @@ console.log("Combined Modules:", totalModules);`
       labs: "Lab & MoU"
     };
 
-    const renderGallery = () => {
-      const list = activeCat === "all" ? items : items.filter(i => i.category === activeCat);
-      lightboxItems = list;
-      $("#galleryCountLabel").textContent = `Showing ${list.length} of ${items.length} photos · Click any photo to expand`;
+    const getFiltered = () => items.filter(item => {
+      if (activeCat !== "all" && item.category !== activeCat) return false;
+      if (activePartner !== "all") {
+        const txt = `${item.title} ${item.caption}`.toLowerCase();
+        if (!txt.includes(activePartner.toLowerCase())) return false;
+      }
+      return true;
+    });
 
-      $("#galleryGrid").innerHTML = list.map((item, idx) => `
-        <button type="button" class="gallery-card" data-gallery-idx="${idx}">
-          <div class="gallery-thumb">
-            <img src="${encodeURI(item.src)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />
-            <span class="gallery-badge">${escapeHtml(badgeLabel[item.category] || "Highlight")}</span>
+    const updateStageSlide = (animate = true) => {
+      if (!filteredItems.length) return;
+      if (stageIdx >= filteredItems.length) stageIdx = 0;
+      if (stageIdx < 0) stageIdx = filteredItems.length - 1;
+
+      const current = filteredItems[stageIdx];
+      const mediaWrap = $(".stage-media-wrap", $("#galleryStageMain"));
+      if (animate) {
+        mediaWrap.classList.add("is-switching");
+        setTimeout(() => mediaWrap.classList.remove("is-switching"), 240);
+      }
+
+      $("#stageActiveImg").src = encodeURI(current.src);
+      $("#stageActiveImg").alt = current.title;
+      $("#stageBadge").textContent = badgeLabel[current.category] || "Highlight";
+      $("#stageCounter").textContent = `${String(stageIdx + 1).padStart(2, "0")} / ${String(filteredItems.length).padStart(2, "0")}`;
+      $("#stageTitle").textContent = current.title;
+      $("#stageCaption").textContent = current.caption;
+      progress = 0;
+      $("#stageProgressBar").style.width = "0%";
+
+      const deck = $("#galleryDeckList");
+      $$(".deck-item", deck).forEach((el, i) => {
+        el.classList.toggle("active", i === stageIdx);
+        if (i === stageIdx && !hovered) {
+          deck.scrollTo({ top: Math.max(0, el.offsetTop - deck.offsetTop - 10), behavior: "smooth" });
+        }
+      });
+    };
+
+    const renderGallery = () => {
+      filteredItems = getFiltered();
+      $("#galleryCountLabel").textContent = `Showing ${filteredItems.length} of ${items.length} highlights`;
+
+      const isStage = viewMode === "stage";
+      $("#galleryStageShell").classList.toggle("hidden", !isStage || !filteredItems.length);
+      $("#galleryGrid").classList.toggle("hidden", isStage && filteredItems.length > 0);
+      $("#galleryAutoplayBtn").classList.toggle("hidden", !isStage);
+
+      if (!filteredItems.length) {
+        $("#galleryGrid").classList.remove("hidden");
+        $("#galleryGrid").innerHTML = `
+          <div style="grid-column:1/-1;padding:2.2rem;text-align:center;border:1px dashed var(--border);border-radius:16px;">
+            <strong>No highlights match this filter</strong>
+            <p style="color:var(--text-muted);margin:0.4rem 0 0;">Try choosing "All" partner colleges or "All Photos".</p>
           </div>
-          <div class="gallery-meta">
+        `;
+        return;
+      }
+
+      if (stageIdx >= filteredItems.length) stageIdx = 0;
+
+      // Render Right Playlist Deck
+      $("#galleryDeckList").innerHTML = filteredItems.map((item, idx) => `
+        <button type="button" class="deck-item ${idx === stageIdx ? "active" : ""}" data-deck-idx="${idx}">
+          <div class="deck-thumb">
+            <img src="${encodeURI(item.src)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />
+          </div>
+          <div class="deck-info">
+            <span class="deck-kicker">${String(idx + 1).padStart(2, "0")} · ${escapeHtml(badgeLabel[item.category] || "Highlight")}</span>
             <strong>${escapeHtml(item.title)}</strong>
-            <span>${escapeHtml(item.caption)}</span>
+            <small>${escapeHtml(item.caption)}</small>
           </div>
         </button>
       `).join("");
+
+      $$("[data-deck-idx]", $("#galleryDeckList")).forEach(btn => {
+        btn.addEventListener("click", () => {
+          stageIdx = Number(btn.dataset.deckIdx);
+          updateStageSlide(true);
+        });
+      });
+
+      // Render Bento Mosaic
+      $("#galleryGrid").innerHTML = filteredItems.map((item, idx) => {
+        const spanClass = idx === 0 && filteredItems.length >= 4
+          ? "bento-hero"
+          : (idx === 2 || idx === 7) && filteredItems.length >= 6
+            ? "bento-wide"
+            : "";
+        return `
+          <button type="button" class="bento-card ${spanClass}" data-gallery-idx="${idx}">
+            <img src="${encodeURI(item.src)}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />
+            <div class="bento-overlay">
+              <div class="bento-top">
+                <span class="bento-badge">${escapeHtml(badgeLabel[item.category] || "Highlight")}</span>
+                <span class="bento-inspect">Inspect ↗</span>
+              </div>
+              <div class="bento-caption">
+                <strong>${escapeHtml(item.title)}</strong>
+                <span>${escapeHtml(item.caption)}</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join("");
 
       $$("[data-gallery-idx]", $("#galleryGrid")).forEach(card => {
         card.addEventListener("click", () => {
@@ -1358,14 +1452,16 @@ console.log("Combined Modules:", totalModules);`
           showLightbox();
         });
       });
+
+      updateStageSlide(false);
     };
 
     const showLightbox = () => {
-      const item = lightboxItems[lightboxIdx];
+      const item = filteredItems[lightboxIdx];
       if (!item) return;
       $("#lightboxImg").src = encodeURI(item.src);
       $("#lightboxImg").alt = item.title;
-      $("#lightboxTitle").textContent = `${item.title} (${lightboxIdx + 1}/${lightboxItems.length})`;
+      $("#lightboxTitle").textContent = `${item.title} (${lightboxIdx + 1}/${filteredItems.length})`;
       $("#lightboxCaption").textContent = item.caption;
       $("#lightboxModal").classList.remove("hidden");
       document.body.style.overflow = "hidden";
@@ -1376,13 +1472,77 @@ console.log("Combined Modules:", totalModules);`
       document.body.style.overflow = "";
     };
 
+    $("#stagePrevBtn").addEventListener("click", () => {
+      stageIdx = (stageIdx - 1 + filteredItems.length) % filteredItems.length;
+      updateStageSlide(true);
+    });
+
+    $("#stageNextBtn").addEventListener("click", () => {
+      stageIdx = (stageIdx + 1) % filteredItems.length;
+      updateStageSlide(true);
+    });
+
+    $("#stageExpandBtn").addEventListener("click", () => {
+      lightboxIdx = stageIdx;
+      showLightbox();
+    });
+
+    $("#stageActiveImg").addEventListener("click", () => {
+      lightboxIdx = stageIdx;
+      showLightbox();
+    });
+
+    $("#galleryStageMain").addEventListener("mouseenter", () => { hovered = true; });
+    $("#galleryStageMain").addEventListener("mouseleave", () => { hovered = false; });
+
+    $("#galleryAutoplayBtn").addEventListener("click", () => {
+      autoplay = !autoplay;
+      $("#galleryAutoplayBtn").setAttribute("aria-pressed", String(autoplay));
+      $("#galleryAutoplayBtn").textContent = autoplay ? "⏸ Pause Slideshow" : "▶ Resume Slideshow";
+    });
+
+    setInterval(() => {
+      const lightboxOpen = !$("#lightboxModal").classList.contains("hidden");
+      if (!autoplay || hovered || lightboxOpen || viewMode !== "stage" || filteredItems.length <= 1) return;
+      progress += 2;
+      $("#stageProgressBar").style.width = `${progress}%`;
+      if (progress >= 100) {
+        stageIdx = (stageIdx + 1) % filteredItems.length;
+        updateStageSlide(true);
+      }
+    }, 100);
+
+    $("#galleryStageViewBtn").addEventListener("click", () => {
+      viewMode = "stage";
+      $("#galleryStageViewBtn").classList.add("active");
+      $("#galleryMosaicViewBtn").classList.remove("active");
+      renderGallery();
+    });
+
+    $("#galleryMosaicViewBtn").addEventListener("click", () => {
+      viewMode = "mosaic";
+      $("#galleryMosaicViewBtn").classList.add("active");
+      $("#galleryStageViewBtn").classList.remove("active");
+      renderGallery();
+    });
+
+    $$("[data-partner]", $("#partnerChips")).forEach(chip => {
+      chip.addEventListener("click", () => {
+        $$("[data-partner]", $("#partnerChips")).forEach(c => c.classList.remove("active"));
+        chip.classList.add("active");
+        activePartner = chip.dataset.partner;
+        stageIdx = 0;
+        renderGallery();
+      });
+    });
+
     $("#lightboxPrev").addEventListener("click", () => {
-      lightboxIdx = (lightboxIdx - 1 + lightboxItems.length) % lightboxItems.length;
+      lightboxIdx = (lightboxIdx - 1 + filteredItems.length) % filteredItems.length;
       showLightbox();
     });
 
     $("#lightboxNext").addEventListener("click", () => {
-      lightboxIdx = (lightboxIdx + 1) % lightboxItems.length;
+      lightboxIdx = (lightboxIdx + 1) % filteredItems.length;
       showLightbox();
     });
 
@@ -1395,11 +1555,11 @@ console.log("Combined Modules:", totalModules);`
       if ($("#lightboxModal").classList.contains("hidden")) return;
       if (e.key === "Escape") closeLightbox();
       if (e.key === "ArrowLeft") {
-        lightboxIdx = (lightboxIdx - 1 + lightboxItems.length) % lightboxItems.length;
+        lightboxIdx = (lightboxIdx - 1 + filteredItems.length) % filteredItems.length;
         showLightbox();
       }
       if (e.key === "ArrowRight") {
-        lightboxIdx = (lightboxIdx + 1) % lightboxItems.length;
+        lightboxIdx = (lightboxIdx + 1) % filteredItems.length;
         showLightbox();
       }
     });
@@ -1409,6 +1569,7 @@ console.log("Combined Modules:", totalModules);`
         $$("[data-gcat]", $("#galleryFilterPills")).forEach(b => b.classList.remove("active"));
         btn.classList.add("active");
         activeCat = btn.dataset.gcat;
+        stageIdx = 0;
         renderGallery();
       });
     });
