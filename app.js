@@ -6,6 +6,8 @@
     category: "all",
     search: "",
     level: "all",
+    courseViewMode: "book",
+    bookSpreadIndex: 0,
     compareIds: [],
     activeLab: "code",
     quiz: { goal: "software", level: "beginner", batch: "morning" },
@@ -126,8 +128,8 @@
         code: `// MERN Stack + JWT Auth (Module 6 & 8)
 app.post("/api/enroll", verifyJWT, async (req, res) => {
   const { student, track } = req.body;
-  const record = await Enrollment.create({ student, track });
-  res.status(201).json({ status: "Certificate Track Active", record });
+  const rec = await Enrollment.create({ student, track });
+  res.status(201).json({ status: "Active", rec });
 });`,
         cards: [
           { label: "Tracks", val: "C, C++, Java, Python, MERN" },
@@ -248,35 +250,157 @@ Practice: 25+ Real Company Sums + PF/ESI Payroll`,
     $$(".cat-pill").forEach(btn => {
       btn.addEventListener("click", () => {
         state.category = btn.dataset.cat;
+        state.bookSpreadIndex = 0;
         renderCategories();
         renderCourses();
       });
     });
   }
 
-  function renderCourses() {
+  function buildLeafMarkup(course, leafNumber, totalLeaves) {
+    if (!course) {
+      return `
+        <div class="leaf-empty-end">
+          <div>
+            <span class="leaf-folio">INFOSPARK PROSPECTUS · SALEM</span>
+            <h3 class="leaf-title" style="margin-top:0.6rem;">Ready to Start Your Tech Career?</h3>
+            <p class="leaf-summary">Every course includes 100% practical training, weekly assessments, internship support, and placement assistance at our Swarnapuri, Salem campus.</p>
+            <a href="#enquiry" class="btn btn-primary btn-sm">Book Free Demo Class →</a>
+          </div>
+        </div>
+      `;
+    }
+    const isCompared = state.compareIds.includes(course.id);
+    const previewModules = course.modules.slice(0, 6);
+    const extraCount = course.modules.length - previewModules.length;
+    const leafPad = String(leafNumber).padStart(2, "0");
+
+    return `
+      <div>
+        <div class="leaf-header" style="border-bottom-color:${course.accent}">
+          <span class="leaf-folio">LEAF ${leafPad} / ${String(totalLeaves).padStart(2, "0")} · INFOSPARK</span>
+          <span class="leaf-ribbon" style="background:${course.accent};color:#071124;">${escapeHtml(course.level)} · ${escapeHtml(course.badge)}</span>
+        </div>
+
+        <h3 class="leaf-title">${escapeHtml(course.title)}</h3>
+        <div class="leaf-highlight">${escapeHtml(course.highlight)}</div>
+        <p class="leaf-summary">${escapeHtml(course.summary)}</p>
+
+        <div class="leaf-modules-grid">
+          ${previewModules.map(mod => `
+            <div class="leaf-mod-item">
+              <strong>${escapeHtml(mod.name)}</strong>
+              <span>${escapeHtml(mod.topics.slice(0, 2).join(" · "))}</span>
+            </div>
+          `).join("")}
+        </div>
+        ${extraCount > 0 ? `<div style="font-size:0.75rem;font-weight:700;color:#0284c7;margin-bottom:0.65rem;">+ ${extraCount} more full modules inside Interactive Syllabus</div>` : ""}
+
+        <div class="leaf-tools">
+          ${course.tools.slice(0, 6).map(t => `<span class="leaf-tool-tag">${escapeHtml(t)}</span>`).join("")}
+        </div>
+      </div>
+
+      <div class="leaf-footer">
+        <span class="leaf-cert-stamp">MINI PROJECT + ASSESSMENT = CERTIFICATE</span>
+        <div class="leaf-actions">
+          <button type="button" class="leaf-btn-secondary ${isCompared ? "active" : ""}" data-compare-id="${course.id}">
+            ${isCompared ? "✓ Comparing" : "+ Compare"}
+          </button>
+          <button type="button" class="leaf-btn-primary" data-open-course="${course.id}">
+            Full Syllabus →
+          </button>
+        </div>
+      </div>
+    `;
+  }
+
+  function renderBookProspectus(list, flipDir = "") {
+    const totalSpreads = Math.max(1, Math.ceil(list.length / 2));
+    if (state.bookSpreadIndex >= totalSpreads) state.bookSpreadIndex = 0;
+    if (state.bookSpreadIndex < 0) state.bookSpreadIndex = 0;
+
+    const leftIdx = state.bookSpreadIndex * 2;
+    const rightIdx = leftIdx + 1;
+    const leftCourse = list[leftIdx];
+    const rightCourse = list[rightIdx];
+
+    $("#bookIndexStrip").innerHTML = list.map((c, idx) => {
+      const spreadForCourse = Math.floor(idx / 2);
+      const isActive = spreadForCourse === state.bookSpreadIndex;
+      return `
+        <button type="button" class="book-tab-chip ${isActive ? "active" : ""}" data-jump-spread="${spreadForCourse}">
+          <span class="book-tab-num">${String(idx + 1).padStart(2, "0")}</span>
+          <span>${escapeHtml(c.shortTitle)}</span>
+        </button>
+      `;
+    }).join("");
+
+    const spread = $("#bookSpread");
+    spread.classList.remove("flip-next", "flip-prev");
+    if (flipDir) {
+      void spread.offsetWidth;
+      spread.classList.add(flipDir === "next" ? "flip-next" : "flip-prev");
+    }
+
+    $("#bookLeafLeft").innerHTML = buildLeafMarkup(leftCourse, leftIdx + 1, list.length);
+    $("#bookLeafRight").innerHTML = buildLeafMarkup(rightCourse, rightCourse ? rightIdx + 1 : list.length, list.length);
+
+    const leafRange = rightCourse ? `Leaves ${leftIdx + 1}–${rightIdx + 1}` : `Leaf ${leftIdx + 1}`;
+    $("#bookPageIndicator").textContent = `Spread ${state.bookSpreadIndex + 1} of ${totalSpreads} · ${leafRange} (of ${list.length})`;
+    $("#bookPrevBtn").disabled = state.bookSpreadIndex === 0;
+    $("#bookNextBtn").disabled = state.bookSpreadIndex >= totalSpreads - 1;
+
+    $$("[data-jump-spread]", $("#bookIndexStrip")).forEach(chip => {
+      chip.addEventListener("click", () => {
+        const target = Number(chip.dataset.jumpSpread);
+        const dir = target > state.bookSpreadIndex ? "next" : target < state.bookSpreadIndex ? "prev" : "";
+        state.bookSpreadIndex = target;
+        renderBookProspectus(getFilteredCourses(), dir);
+      });
+    });
+
+    $$("[data-open-course]", spread).forEach(btn => {
+      btn.addEventListener("click", () => openCourseModal(btn.dataset.openCourse));
+    });
+
+    $$("[data-compare-id]", spread).forEach(btn => {
+      btn.addEventListener("click", () => toggleCompareCourse(btn.dataset.compareId));
+    });
+  }
+
+  function renderCourses(flipDir = "") {
     const list = getFilteredCourses();
     const isFiltered = state.category !== "all" || state.level !== "all" || state.search.trim() !== "";
-    $("#courseCountLabel").textContent = `Showing ${list.length} of ${DATA.courses.length} courses`;
+    $("#courseCountLabel").textContent = `Showing ${list.length} of ${DATA.courses.length} course leaves`;
     $("#resetCourseFilters").classList.toggle("hidden", !isFiltered);
 
+    const isBook = state.courseViewMode === "book";
+    $("#bookProspectusWrap").classList.toggle("hidden", !isBook || !list.length);
+    $("#coursesGrid").classList.toggle("hidden", isBook && list.length > 0);
+
     if (!list.length) {
+      $("#coursesGrid").classList.remove("hidden");
       $("#coursesGrid").innerHTML = `
         <div style="grid-column:1/-1;padding:2.5rem;text-align:center;border:1px dashed var(--border);border-radius:16px;">
-          <h3>No matching courses found</h3>
+          <h3>No matching course leaves found</h3>
           <p style="color:var(--text-muted)">Try searching for Python, React, GST, AI, Figma, or reset your filters.</p>
         </div>
       `;
       return;
     }
 
-    $("#coursesGrid").innerHTML = list.map(c => {
+    if (isBook) {
+      renderBookProspectus(list, flipDir);
+    }
+
+    $("#coursesGrid").innerHTML = list.map((c, idx) => {
       const isCompared = state.compareIds.includes(c.id);
       return `
         <article class="course-card" style="--course-accent:${c.accent}">
           <div>
             <div class="course-card-top">
-              <span class="level-tag">${escapeHtml(c.level)} · ${escapeHtml(c.badge)}</span>
+              <span class="level-tag">Leaf ${String(idx + 1).padStart(2, "0")} · ${escapeHtml(c.level)}</span>
               <span class="module-count-tag">${c.modules.length} ${c.modules.length === 1 ? "Module" : "Modules"}</span>
             </div>
             <h3>${escapeHtml(c.title)}</h3>
@@ -291,18 +415,18 @@ Practice: 25+ Real Company Sums + PF/ESI Payroll`,
               ${isCompared ? "✓ Comparing" : "+ Compare"}
             </button>
             <button type="button" class="btn btn-primary btn-sm" data-open-course="${c.id}">
-              Explore Syllabus →
+              Open Leaf →
             </button>
           </div>
         </article>
       `;
     }).join("");
 
-    $$("[data-open-course]").forEach(btn => {
+    $$("[data-open-course]", $("#coursesGrid")).forEach(btn => {
       btn.addEventListener("click", () => openCourseModal(btn.dataset.openCourse));
     });
 
-    $$("[data-compare-id]").forEach(btn => {
+    $$("[data-compare-id]", $("#coursesGrid")).forEach(btn => {
       btn.addEventListener("click", () => toggleCompareCourse(btn.dataset.compareId));
     });
   }
@@ -311,13 +435,45 @@ Practice: 25+ Real Company Sums + PF/ESI Payroll`,
     renderCategories();
     renderCourses();
 
+    $("#viewBookBtn").addEventListener("click", () => {
+      state.courseViewMode = "book";
+      $("#viewBookBtn").classList.add("active");
+      $("#viewGridBtn").classList.remove("active");
+      renderCourses();
+    });
+
+    $("#viewGridBtn").addEventListener("click", () => {
+      state.courseViewMode = "grid";
+      $("#viewGridBtn").classList.add("active");
+      $("#viewBookBtn").classList.remove("active");
+      renderCourses();
+    });
+
+    $("#bookPrevBtn").addEventListener("click", () => {
+      if (state.bookSpreadIndex > 0) {
+        state.bookSpreadIndex--;
+        renderBookProspectus(getFilteredCourses(), "prev");
+      }
+    });
+
+    $("#bookNextBtn").addEventListener("click", () => {
+      const list = getFilteredCourses();
+      const maxSpread = Math.max(0, Math.ceil(list.length / 2) - 1);
+      if (state.bookSpreadIndex < maxSpread) {
+        state.bookSpreadIndex++;
+        renderBookProspectus(list, "next");
+      }
+    });
+
     $("#courseSearchInput").addEventListener("input", (e) => {
       state.search = e.target.value;
+      state.bookSpreadIndex = 0;
       renderCourses();
     });
 
     $("#levelFilter").addEventListener("change", (e) => {
       state.level = e.target.value;
+      state.bookSpreadIndex = 0;
       renderCourses();
     });
 
@@ -325,6 +481,7 @@ Practice: 25+ Real Company Sums + PF/ESI Payroll`,
       state.category = "all";
       state.level = "all";
       state.search = "";
+      state.bookSpreadIndex = 0;
       $("#courseSearchInput").value = "";
       $("#levelFilter").value = "all";
       renderCategories();

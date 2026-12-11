@@ -219,10 +219,13 @@
       <div class="container">
         <div class="section-head">
           <div>
-            <span class="eyebrow">Official Center Curriculum · 18 Courses</span>
-            <h2>Explore All Courses at Infospark</h2>
+            <span class="eyebrow">Official Center Prospectus · 18 Course Leaves</span>
+            <h2>Flip Through All 18 Courses Like a Book</h2>
           </div>
-          <p class="section-sub">Click any course to inspect every module, check off skills you know, or view the official printed brochure page.</p>
+          <div class="view-mode-switch" role="group" aria-label="Course Display Mode">
+            <button type="button" class="view-mode-btn active" id="viewBookBtn" data-view="book">📖 Book Leaf View</button>
+            <button type="button" class="view-mode-btn" id="viewGridBtn" data-view="grid">🗂️ All 18 Leaf Cards</button>
+          </div>
         </div>
 
         <!-- Course Controls Toolbar -->
@@ -248,8 +251,36 @@
           <button type="button" class="text-link hidden" id="resetCourseFilters">Reset filters</button>
         </div>
 
-        <!-- Courses Grid -->
-        <div class="courses-grid" id="coursesGrid"></div>
+        <!-- INTERACTIVE 3D BOOK-LEAF PROSPECTUS -->
+        <div class="book-prospectus-wrap" id="bookProspectusWrap">
+          <!-- Bookmark Index Tabs -->
+          <div class="book-index-strip" id="bookIndexStrip" aria-label="Jump to Course Leaf"></div>
+
+          <div class="book-stage">
+            <div class="book-cover-frame" id="bookCoverFrame">
+              <div class="book-edge-stack book-edge-left" aria-hidden="true"></div>
+
+              <div class="book-spread" id="bookSpread">
+                <article class="book-leaf book-leaf-left" id="bookLeafLeft" aria-live="polite"></article>
+                <div class="book-spine" aria-hidden="true">
+                  <div class="spine-stitch"></div>
+                </div>
+                <article class="book-leaf book-leaf-right" id="bookLeafRight" aria-live="polite"></article>
+              </div>
+
+              <div class="book-edge-stack book-edge-right" aria-hidden="true"></div>
+            </div>
+          </div>
+
+          <div class="book-controls">
+            <button type="button" class="btn btn-glass" id="bookPrevBtn">← Previous Leaf</button>
+            <div class="book-page-indicator" id="bookPageIndicator">Spread 1 of 9 · Leaves 1–2</div>
+            <button type="button" class="btn btn-primary" id="bookNextBtn">Next Leaf →</button>
+          </div>
+        </div>
+
+        <!-- Book-Leaf Styled Grid View -->
+        <div class="courses-grid hidden" id="coursesGrid"></div>
       </div>
     </section>
 
@@ -517,8 +548,8 @@
 
               <!-- Nearby Landmarks -->
               <g class="map-pin" data-landmark="Kalaingar Maaligai (2 min walk)">
-                <rect x="330" y="34" width="132" height="26" rx="6" fill="#172554" stroke="#38BDF8" stroke-opacity="0.5"/>
-                <text x="396" y="51" text-anchor="middle" fill="#BAE6FD" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Kalaingar Maaligai</text>
+                <rect x="382" y="48" width="136" height="26" rx="6" fill="#172554" stroke="#38BDF8" stroke-opacity="0.5"/>
+                <text x="450" y="65" text-anchor="middle" fill="#BAE6FD" font-size="11" font-family="Plus Jakarta Sans, sans-serif">Kalaingar Maaligai</text>
               </g>
 
               <g class="map-pin" data-landmark="New Bus Stand, Swarnapuri (Opposite)">
