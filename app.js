@@ -7,7 +7,7 @@
     search: "",
     level: "all",
     courseViewMode: "book",
-    bookSpreadIndex: 0,
+    bookLeafIndex: 0,
     compareIds: [],
     activeLab: "code",
     quiz: { goal: "software", level: "beginner", batch: "morning" },
@@ -250,7 +250,7 @@ Practice: 25+ Real Company Sums + PF/ESI Payroll`,
     $$(".cat-pill").forEach(btn => {
       btn.addEventListener("click", () => {
         state.category = btn.dataset.cat;
-        state.bookSpreadIndex = 0;
+        state.bookLeafIndex = 0;
         renderCategories();
         renderCourses();
       });
@@ -258,27 +258,15 @@ Practice: 25+ Real Company Sums + PF/ESI Payroll`,
   }
 
   function buildLeafMarkup(course, leafNumber, totalLeaves) {
-    if (!course) {
-      return `
-        <div class="leaf-empty-end">
-          <div>
-            <span class="leaf-folio">INFOSPARK PROSPECTUS · SALEM</span>
-            <h3 class="leaf-title" style="margin-top:0.6rem;">Ready to Start Your Tech Career?</h3>
-            <p class="leaf-summary">Every course includes 100% practical training, weekly assessments, internship support, and placement assistance at our Swarnapuri, Salem campus.</p>
-            <a href="#enquiry" class="btn btn-primary btn-sm">Book Free Demo Class →</a>
-          </div>
-        </div>
-      `;
-    }
     const isCompared = state.compareIds.includes(course.id);
-    const previewModules = course.modules.slice(0, 6);
+    const previewModules = course.modules.slice(0, 9);
     const extraCount = course.modules.length - previewModules.length;
     const leafPad = String(leafNumber).padStart(2, "0");
 
     return `
       <div>
         <div class="leaf-header" style="border-bottom-color:${course.accent}">
-          <span class="leaf-folio">LEAF ${leafPad} / ${String(totalLeaves).padStart(2, "0")} · INFOSPARK</span>
+          <span class="leaf-folio">LEAF ${leafPad} / ${String(totalLeaves).padStart(2, "0")} · INFOSPARK PROSPECTUS</span>
           <span class="leaf-ribbon" style="background:${course.accent};color:#071124;">${escapeHtml(course.level)} · ${escapeHtml(course.badge)}</span>
         </div>
 
@@ -294,10 +282,10 @@ Practice: 25+ Real Company Sums + PF/ESI Payroll`,
             </div>
           `).join("")}
         </div>
-        ${extraCount > 0 ? `<div style="font-size:0.75rem;font-weight:700;color:#0284c7;margin-bottom:0.65rem;">+ ${extraCount} more full modules inside Interactive Syllabus</div>` : ""}
+        ${extraCount > 0 ? `<div style="font-size:0.76rem;font-weight:700;color:#0284c7;margin-bottom:0.65rem;">+ ${extraCount} more full modules inside Full Syllabus</div>` : ""}
 
         <div class="leaf-tools">
-          ${course.tools.slice(0, 6).map(t => `<span class="leaf-tool-tag">${escapeHtml(t)}</span>`).join("")}
+          ${course.tools.slice(0, 8).map(t => `<span class="leaf-tool-tag">${escapeHtml(t)}</span>`).join("")}
         </div>
       </div>
 
@@ -315,58 +303,107 @@ Practice: 25+ Real Company Sums + PF/ESI Payroll`,
     `;
   }
 
-  function renderBookProspectus(list, flipDir = "") {
-    const totalSpreads = Math.max(1, Math.ceil(list.length / 2));
-    if (state.bookSpreadIndex >= totalSpreads) state.bookSpreadIndex = 0;
-    if (state.bookSpreadIndex < 0) state.bookSpreadIndex = 0;
+  function renderBookProspectus(list, swipeDir = "") {
+    if (!list.length) return;
+    if (state.bookLeafIndex >= list.length) state.bookLeafIndex = 0;
+    if (state.bookLeafIndex < 0) state.bookLeafIndex = 0;
 
-    const leftIdx = state.bookSpreadIndex * 2;
-    const rightIdx = leftIdx + 1;
-    const leftCourse = list[leftIdx];
-    const rightCourse = list[rightIdx];
+    const currentCourse = list[state.bookLeafIndex];
 
     $("#bookIndexStrip").innerHTML = list.map((c, idx) => {
-      const spreadForCourse = Math.floor(idx / 2);
-      const isActive = spreadForCourse === state.bookSpreadIndex;
+      const isActive = idx === state.bookLeafIndex;
       return `
-        <button type="button" class="book-tab-chip ${isActive ? "active" : ""}" data-jump-spread="${spreadForCourse}">
+        <button type="button" class="book-tab-chip ${isActive ? "active" : ""}" data-jump-leaf="${idx}">
           <span class="book-tab-num">${String(idx + 1).padStart(2, "0")}</span>
           <span>${escapeHtml(c.shortTitle)}</span>
         </button>
       `;
     }).join("");
 
-    const spread = $("#bookSpread");
-    spread.classList.remove("flip-next", "flip-prev");
-    if (flipDir) {
-      void spread.offsetWidth;
-      spread.classList.add(flipDir === "next" ? "flip-next" : "flip-prev");
+    const leafEl = $("#bookSingleLeaf");
+    leafEl.style.transform = "";
+    leafEl.style.transition = "";
+    leafEl.classList.remove("swipe-next", "swipe-prev");
+    if (swipeDir) {
+      void leafEl.offsetWidth;
+      leafEl.classList.add(swipeDir === "next" ? "swipe-next" : "swipe-prev");
     }
 
-    $("#bookLeafLeft").innerHTML = buildLeafMarkup(leftCourse, leftIdx + 1, list.length);
-    $("#bookLeafRight").innerHTML = buildLeafMarkup(rightCourse, rightCourse ? rightIdx + 1 : list.length, list.length);
+    leafEl.innerHTML = buildLeafMarkup(currentCourse, state.bookLeafIndex + 1, list.length);
 
-    const leafRange = rightCourse ? `Leaves ${leftIdx + 1}–${rightIdx + 1}` : `Leaf ${leftIdx + 1}`;
-    $("#bookPageIndicator").textContent = `Spread ${state.bookSpreadIndex + 1} of ${totalSpreads} · ${leafRange} (of ${list.length})`;
-    $("#bookPrevBtn").disabled = state.bookSpreadIndex === 0;
-    $("#bookNextBtn").disabled = state.bookSpreadIndex >= totalSpreads - 1;
+    $("#bookPageIndicator").textContent = `Leaf ${String(state.bookLeafIndex + 1).padStart(2, "0")} of ${String(list.length).padStart(2, "0")} · Swipe left / right`;
+    $("#bookPrevBtn").disabled = state.bookLeafIndex === 0;
+    $("#bookNextBtn").disabled = state.bookLeafIndex >= list.length - 1;
 
-    $$("[data-jump-spread]", $("#bookIndexStrip")).forEach(chip => {
+    $$("[data-jump-leaf]", $("#bookIndexStrip")).forEach(chip => {
       chip.addEventListener("click", () => {
-        const target = Number(chip.dataset.jumpSpread);
-        const dir = target > state.bookSpreadIndex ? "next" : target < state.bookSpreadIndex ? "prev" : "";
-        state.bookSpreadIndex = target;
+        const target = Number(chip.dataset.jumpLeaf);
+        const dir = target > state.bookLeafIndex ? "next" : target < state.bookLeafIndex ? "prev" : "";
+        state.bookLeafIndex = target;
         renderBookProspectus(getFilteredCourses(), dir);
       });
     });
 
-    $$("[data-open-course]", spread).forEach(btn => {
+    $$("[data-open-course]", leafEl).forEach(btn => {
       btn.addEventListener("click", () => openCourseModal(btn.dataset.openCourse));
     });
 
-    $$("[data-compare-id]", spread).forEach(btn => {
+    $$("[data-compare-id]", leafEl).forEach(btn => {
       btn.addEventListener("click", () => toggleCompareCourse(btn.dataset.compareId));
     });
+  }
+
+  function stepBookLeaf(delta) {
+    const list = getFilteredCourses();
+    if (!list.length) return;
+    const nextIdx = state.bookLeafIndex + delta;
+    if (nextIdx < 0 || nextIdx >= list.length) return;
+    state.bookLeafIndex = nextIdx;
+    renderBookProspectus(list, delta > 0 ? "next" : "prev");
+  }
+
+  function initBookSwipe() {
+    const swipeArea = $("#bookSwipeArea");
+    const leafEl = $("#bookSingleLeaf");
+    let startX = 0;
+    let startY = 0;
+    let dragging = false;
+
+    swipeArea.addEventListener("pointerdown", (e) => {
+      if (e.target.closest("button, a, input, select")) return;
+      startX = e.clientX;
+      startY = e.clientY;
+      dragging = true;
+      swipeArea.classList.add("is-dragging");
+      leafEl.style.transition = "none";
+    });
+
+    window.addEventListener("pointermove", (e) => {
+      if (!dragging) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      if (Math.abs(dy) > Math.abs(dx) + 24 && Math.abs(dx) < 18) return;
+      const clamped = Math.max(-110, Math.min(110, dx));
+      const tilt = clamped * -0.08;
+      leafEl.style.transform = `translateX(${clamped * 0.45}px) rotateY(${tilt}deg)`;
+    });
+
+    const endDrag = (e) => {
+      if (!dragging) return;
+      dragging = false;
+      swipeArea.classList.remove("is-dragging");
+      const dx = e.clientX - startX;
+      leafEl.style.transition = "transform 0.2s ease";
+      leafEl.style.transform = "";
+      if (dx <= -48) {
+        stepBookLeaf(1);
+      } else if (dx >= 48) {
+        stepBookLeaf(-1);
+      }
+    };
+
+    window.addEventListener("pointerup", endDrag);
+    window.addEventListener("pointercancel", endDrag);
   }
 
   function renderCourses(flipDir = "") {
@@ -449,31 +486,19 @@ Practice: 25+ Real Company Sums + PF/ESI Payroll`,
       renderCourses();
     });
 
-    $("#bookPrevBtn").addEventListener("click", () => {
-      if (state.bookSpreadIndex > 0) {
-        state.bookSpreadIndex--;
-        renderBookProspectus(getFilteredCourses(), "prev");
-      }
-    });
-
-    $("#bookNextBtn").addEventListener("click", () => {
-      const list = getFilteredCourses();
-      const maxSpread = Math.max(0, Math.ceil(list.length / 2) - 1);
-      if (state.bookSpreadIndex < maxSpread) {
-        state.bookSpreadIndex++;
-        renderBookProspectus(list, "next");
-      }
-    });
+    $("#bookPrevBtn").addEventListener("click", () => stepBookLeaf(-1));
+    $("#bookNextBtn").addEventListener("click", () => stepBookLeaf(1));
+    initBookSwipe();
 
     $("#courseSearchInput").addEventListener("input", (e) => {
       state.search = e.target.value;
-      state.bookSpreadIndex = 0;
+      state.bookLeafIndex = 0;
       renderCourses();
     });
 
     $("#levelFilter").addEventListener("change", (e) => {
       state.level = e.target.value;
-      state.bookSpreadIndex = 0;
+      state.bookLeafIndex = 0;
       renderCourses();
     });
 
@@ -481,7 +506,7 @@ Practice: 25+ Real Company Sums + PF/ESI Payroll`,
       state.category = "all";
       state.level = "all";
       state.search = "";
-      state.bookSpreadIndex = 0;
+      state.bookLeafIndex = 0;
       $("#courseSearchInput").value = "";
       $("#levelFilter").value = "all";
       renderCategories();

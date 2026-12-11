@@ -256,16 +256,14 @@
           <!-- Bookmark Index Tabs -->
           <div class="book-index-strip" id="bookIndexStrip" aria-label="Jump to Course Leaf"></div>
 
-          <div class="book-stage">
-            <div class="book-cover-frame" id="bookCoverFrame">
-              <div class="book-edge-stack book-edge-left" aria-hidden="true"></div>
+          <div class="book-stage book-single-stage">
+            <div class="book-cover-frame book-single-cover" id="bookCoverFrame">
+              <div class="book-spine book-spine-bound" aria-hidden="true">
+                <div class="spine-stitch"></div>
+              </div>
 
-              <div class="book-spread" id="bookSpread">
-                <article class="book-leaf book-leaf-left" id="bookLeafLeft" aria-live="polite"></article>
-                <div class="book-spine" aria-hidden="true">
-                  <div class="spine-stitch"></div>
-                </div>
-                <article class="book-leaf book-leaf-right" id="bookLeafRight" aria-live="polite"></article>
+              <div class="book-single-viewport" id="bookSwipeArea">
+                <article class="book-leaf book-single-leaf" id="bookSingleLeaf" aria-live="polite"></article>
               </div>
 
               <div class="book-edge-stack book-edge-right" aria-hidden="true"></div>
@@ -274,7 +272,7 @@
 
           <div class="book-controls">
             <button type="button" class="btn btn-glass" id="bookPrevBtn">← Previous Leaf</button>
-            <div class="book-page-indicator" id="bookPageIndicator">Spread 1 of 9 · Leaves 1–2</div>
+            <div class="book-page-indicator" id="bookPageIndicator">Leaf 01 of 18 · Swipe left / right to turn</div>
             <button type="button" class="btn btn-primary" id="bookNextBtn">Next Leaf →</button>
           </div>
         </div>
